@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website design previews: Honorary Consulate of the Czech Republic in Dhaka</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --blue: #11457e; --red: #d7141a; --ink: #101828; --muted: #5b6678; --line: #e3e8ef; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif; color: var(--ink); background: #f5f7fa; line-height: 1.6; }
+  a { color: inherit; text-decoration: none; }
+  .flag { height: 6px; background: linear-gradient(90deg, #fff 0 33.3%, var(--red) 33.3% 66.6%, var(--blue) 66.6%); }
+  header { max-width: 1240px; margin: 0 auto; padding: 64px 28px 24px; }
+  .kicker { font-size: 13px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--red); }
+  h1 { font-size: clamp(32px, 4.4vw, 52px); line-height: 1.1; letter-spacing: -.02em; margin: 12px 0 14px; }
+  header p { color: var(--muted); max-width: 760px; font-size: 18px; margin: 0; }
+  .grid { max-width: 1240px; margin: 0 auto; padding: 32px 28px 80px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .demo { background: #fff; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); display: flex; flex-direction: column; transition: transform .25s, box-shadow .25s; }
+  .demo:hover { transform: translateY(-6px); box-shadow: 0 24px 50px rgba(16, 24, 40, .12); }
+  .shot { aspect-ratio: 16/11; overflow: hidden; border-bottom: 1px solid var(--line); background: #eef2f7; position: relative; }
+  .shot img { width: 100%; display: block; transition: transform 3s ease; }
+  .demo:hover .shot img { transform: translateY(-8%); }
+  .num { position: absolute; left: 16px; top: 16px; background: var(--ink); color: #fff; font-weight: 800; font-size: 13px; padding: 6px 12px; border-radius: 999px; }
+  .info { padding: 24px 26px 28px; display: flex; flex-direction: column; flex: 1; }
+  .info h2 { font-size: 22px; margin: 0 0 6px; letter-spacing: -.01em; }
+  .info p { color: var(--muted); font-size: 15px; margin: 0 0 16px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+  .chips span { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #eef4fb; color: var(--blue); }
+  .open { margin-top: auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 20px; border-radius: 999px; background: var(--blue); color: #fff; font-weight: 700; }
+  .demo:hover .open { background: var(--red); }
+  .open svg { width: 18px; height: 18px; }
+  footer { text-align: center; color: var(--muted); font-size: 14px; padding: 0 28px 48px; }
+  @media (max-width: 1000px) { .grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } header { padding-top: 40px; } }
+</style>
+</head>
+<body>
+<div class="flag"></div>
+<header>
+  <span class="kicker">Website redesign &middot; design previews</span>
+  <h1>Honorary Consulate of the Czech Republic in Dhaka</h1>
+  <p>Three design directions for the new website, built with the consulate's own content: news, consular services, trade resources and contact details. Each preview is clickable, responsive and includes home, about, services, news, article and contact pages.</p>
+</header>
+
+<main class="grid">
+  <a class="demo" href="demo-1-invest/index.html">
+    <div class="shot"><img src="assets/previews/demo-1-invest.jpg" alt="Preview of design 1"><span class="num">Design 1</span></div>
+    <div class="info">
+      <h2>Bold &amp; institutional</h2>
+      <p>Strong uppercase headlines, a data-led stats bar, a scrolling strip of cooperation areas and a red quote band. Confident and official.</p>
+      <div class="chips"><span>Hero slider</span><span>Stats counter</span><span>Dropdown menu</span><span>Service cards</span></div>
+      <span class="open">Open design 1 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </div>
+  </a>
+  <a class="demo" href="demo-2-heritage/index.html">
+    <div class="shot"><img src="assets/previews/demo-2-heritage.jpg" alt="Preview of design 2"><span class="num">Design 2</span></div>
+    <div class="info">
+      <h2>Classic &amp; editorial</h2>
+      <p>Elegant serif typography, large photography, a slide-out full menu, fact carousel and alternating feature bands. Calm and prestigious.</p>
+      <div class="chips"><span>Slide-out menu</span><span>Fact carousel</span><span>News carousel</span><span>Feature bands</span></div>
+      <span class="open">Open design 2 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </div>
+  </a>
+  <a class="demo" href="demo-3-modern/index.html">
+    <div class="shot"><img src="assets/previews/demo-3-modern.jpg" alt="Preview of design 3"><span class="num">Design 3</span></div>
+    <div class="info">
+      <h2>Modern &amp; friendly</h2>
+      <p>Bright, rounded and approachable: mega menu, split content blocks with quick links, national-day countdown and a "find help for me" selector.</p>
+      <div class="chips"><span>Mega menu</span><span>Countdown</span><span>Help finder</span><span>Stories slider</span></div>
+      <span class="open">Open design 3 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </div>
+  </a>
+</main>
+<footer>Design previews only. Forms do not send messages and no database is used.</footer>
+</body>
+</html>
