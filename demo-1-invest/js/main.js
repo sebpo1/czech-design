@@ -219,8 +219,8 @@
           ${D.images.map1 ? `<img class="map-img" src="${img(D.images.map1)}" alt="Location map of Monem Business District">` : ''}
         </div>
         <form class="form" id="form"><h3>Send a message</h3>
-          <div class="row"><label>Full name<input required name="name"></label><label>Email<input required type="email" name="email"></label></div>
-          <div class="row"><label>Phone<input name="phone"></label><label>Subject<select name="subject"><option>General enquiry</option><option>Consular assistance</option><option>Trade & investment</option><option>Media</option></select></label></div>
+          <div class="row"><label>Name<input required name="name"></label><label>Email<input required type="email" name="email"></label></div>
+          <label>Subject<input required name="subject"></label>
           <label>Message<textarea rows="6" required name="message"></textarea></label>
           <button class="btn btn--red" type="submit">Send message ${icon('arrow')}</button>
           <p class="form-msg" id="formMsg" hidden></p></form></div>`;

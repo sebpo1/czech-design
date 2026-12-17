@@ -320,3 +320,10 @@ html.still [data-reveal] { opacity: 1; transform: none; transition: none; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 /* Header and top bar use a wider container than the page so the full menu fits on desktop */
 .topbar .wrap, .header .wrap { max-width: 1480px; }
+
+/* Welcome popup — demo 1 style */
+.welcome { --w-font: var(--body); --w-head-font: var(--display); --w-accent: var(--red); --w-ink: var(--navy); --w-muted: var(--muted); --w-radius: 6px; --w-btn-radius: 6px; --w-backdrop: rgba(12, 26, 43, .8); }
+.welcome-card { border-top: 6px solid var(--red); }
+.welcome h2 { font-size: 44px; font-weight: 800; text-transform: uppercase; letter-spacing: .01em; }
+.welcome-enter { font-family: var(--display); text-transform: uppercase; letter-spacing: .08em; font-size: 17px; }
+.welcome-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 60%, rgba(12, 26, 43, .55)); }
