@@ -26,7 +26,7 @@ window.SITE_DATA = {
   "drozd": "https://drozd.mzv.cz/",
   "embassy": "https://www.mzv.cz/newdelhi/en/"
  },
- "welcome": "Dear Visitor, it is my pleasure to welcome you to the official website of the Honorary Consulate of the Czech Republic in Bangladesh. The website has been developed specifically for your convenience and information on consular matters and other services offered by the Honorary Consulate within the territory of Bangladesh. It also provides information on investment opportunities, trade, commerce, tourism and other areas, within the site itself as well as through links to the relevant websites.",
+ "welcome": "It is my pleasure to welcome you to the official website of the Honorary Consulate of the Czech Republic in Bangladesh. The website has been developed specifically for your convenience and information on consular matters and other services offered by the Honorary Consulate within the territory of Bangladesh. The website also provides information on the investment opportunities, trade, commerce, tourism and other areas, within the site itself as well as by connecting to the links of the relevant websites.",
  "message": {
   "title": "Message From Honorary Consul",
   "body": [
@@ -1633,5 +1633,6 @@ window.SITE_DATA = {
   "slide3": "assets/img/site-slide3.jpg",
   "gallery1": "assets/img/site-gallery1.jpg",
   "map1": "assets/img/site-map1.jpg"
- }
+ },
+ "welcomeGreeting": "Dear Visitor,"
 };

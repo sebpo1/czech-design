@@ -52,7 +52,7 @@
   const facts = [
     { value: 2014, label: 'Honorary Consul appointed', note: '16 July 2014' },
     { value: 2015, label: 'Consulate office opened in Dhaka', note: '21 April 2015' },
-    { value: 350.6, prefix: 'US$ ', suffix: 'M', decimals: 1, label: 'Bangladesh exports to Czech Republic', note: 'FY 2016-17, EPB' },
+    { value: 350.6, prefix: 'US$ ', suffix: 'M', decimals: 1, label: 'Bangladesh exports to Czech Republic', note: 'FY 2016-17' },
     { value: 6, label: 'Countries served by the Czech Embassy in New Delhi', note: 'incl. Bangladesh' },
   ];
 
@@ -155,6 +155,58 @@
       form.reset();
     });
   }
+
+  /* Welcome popup (home page only, once per browser tab session; skipped in ?static previews) */
+  function welcome() {
+    if (document.body.dataset.page !== 'home' || new URLSearchParams(location.search).has('static')) return;
+    if (new URLSearchParams(location.search).has('welcome')) sessionStorage.removeItem('czWelcomeSeen');
+    try { if (sessionStorage.getItem('czWelcomeSeen')) return; } catch (e) { /* storage blocked: just show it */ }
+    const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+    const x = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    const el = document.createElement('div');
+    el.className = 'welcome';
+    el.setAttribute('role', 'dialog');
+    el.setAttribute('aria-modal', 'true');
+    el.setAttribute('aria-labelledby', 'welcomeTitle');
+    el.innerHTML = `
+      <div class="welcome-backdrop" data-close></div>
+      <div class="welcome-card">
+        <button class="welcome-close" type="button" aria-label="Close" data-close>${x}</button>
+        <div class="welcome-body">
+          <img class="welcome-logo" src="${img(D.images.logo)}" alt="Consulate of the Czech Republic in Bangladesh">
+          <div class="welcome-flag" aria-hidden="true"><i></i><i></i><i></i></div>
+          <h2 id="welcomeTitle">${esc(D.welcomeGreeting || 'Dear Visitor,')}</h2>
+          <p>${esc(D.welcome)}</p>
+          <div class="welcome-actions"><button class="welcome-enter" type="button" data-close>Enter Site ${arrow}</button>
+            <span class="welcome-sign">${esc(D.site.consul)}, Honorary Consul</span></div>
+        </div>
+        <div class="welcome-media"><img src="${img(D.images.gallery1)}" alt="Welcome to the Honorary Consulate of the Czech Republic in Dhaka"></div>
+      </div>`;
+    const prevFocus = document.activeElement;
+    const close = () => {
+      try { sessionStorage.setItem('czWelcomeSeen', '1'); } catch (e) { /* ignore */ }
+      document.removeEventListener('keydown', onKey);
+      const done = () => { el.remove(); document.body.classList.remove('welcome-open'); prevFocus && prevFocus.focus && prevFocus.focus(); };
+      if (STILL) return done();
+      el.classList.add('is-closing');
+      setTimeout(done, 240);
+    };
+    const onKey = (e) => {
+      if (e.key === 'Escape') close();
+      if (e.key === 'Tab') { // keep focus inside the popup
+        const f = [...el.querySelectorAll('button')];
+        const i = f.indexOf(document.activeElement);
+        if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+      }
+    };
+    el.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', close));
+    document.addEventListener('keydown', onKey);
+    document.body.appendChild(el);
+    document.body.classList.add('welcome-open');
+    setTimeout(() => el.querySelector('.welcome-enter').focus({ preventScroll: true }), 50);
+  }
+  document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', welcome) : setTimeout(welcome, 0);
 
   window.CZ = { D, ROOT, esc, img, fmtDate, dateParts, param, linkify, news, newsWithImg, articles, find, search, bodyHTML, facts, countUp, reveal, nextNationalDay, slider, scroller, demoForm };
 })();

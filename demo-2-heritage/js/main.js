@@ -4,7 +4,6 @@
   const { NAV, icon } = UI;
   const S = D.site;
   const page = document.body.dataset.page;
-  const crest = `<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 3l24 8v18c0 15-10 24-24 28C16 53 6 44 6 29V11z" fill="#13294b"/><path d="M30 9l18 6v14c0 11-7.5 18.5-18 21.5C19.5 47.5 12 40 12 29V15z" fill="#fff"/><path d="M12 29h36c0 11-7.5 18.5-18 21.5C19.5 47.5 12 40 12 29z" fill="#c8102e"/><path d="M12 15l18 14-18 0z" fill="#11457e"/></svg>`;
 
   /* ---------- Layout ---------- */
   const megaItems = NAV.map((n) => n.children
@@ -19,12 +18,12 @@
     <nav aria-label="Audience">
       <a href="services.html">Czech citizens</a>
       <a class="opt" href="post.html?type=article&id=32">Businesses</a>
-      <a class="opt" href="news.html">Media</a>
+      <a class="opt" href="news.html">News</a>
       <a class="opt" href="${S.embassy}" target="_blank" rel="noopener">Embassy in New Delhi</a>
     </nav>
   </div></div>
   <header class="header"><div class="wrap">
-    <a class="logo" href="index.html"><span class="crest">${crest}</span><span class="name"><b>Czech Republic</b><span>Honorary Consulate &middot; Dhaka</span></span></a>
+    <a class="logo" href="index.html"><img class="logo-img" src="${img(D.images.logo)}" alt="Honorary Consulate of the Czech Republic in Dhaka"></a>
     <div class="header-tools">
       <button class="tool" id="searchToggle" aria-expanded="false">${icon('search')}<span class="lbl">Search</span></button>
       <button class="tool" id="menuOpen" aria-expanded="false">${icon('menu')}<span class="lbl">Menu</span></button>
@@ -49,7 +48,7 @@
       <div><h4>Contact</h4><p>${S.address.join('<br>')}</p><p>Tel: ${S.tel[0]}<br><a href="mailto:${S.email[0]}">${S.email[0]}</a></p></div>
     </div>
     <div class="legal"><span>&copy; ${new Date().getFullYear()} Honorary Consulate of the Czech Republic in Dhaka</span>
-      <nav><a href="contact.html">Accessibility</a><a href="contact.html">Privacy</a><a href="${S.drozd}" target="_blank" rel="noopener">DROZD</a><span>Design preview, demo 2</span></nav></div>
+      <nav><a href="${S.drozd}" target="_blank" rel="noopener">DROZD</a><span>Design preview, demo 2</span></nav></div>
   </div></footer>`;
 
   const mega = document.getElementById('mega');
@@ -163,7 +162,7 @@
         </div>
         <form class="form" id="form"><h2>Send an enquiry</h2>
           <label>Your name<input required></label><label>Email address<input type="email" required></label>
-          <label>Topic<select><option>Consular assistance</option><option>Business and trade</option><option>Travel and tourism</option><option>Other</option></select></label>
+          <label>Subject<input required></label>
           <label>Your message<textarea rows="6" required></textarea></label>
           <button class="btn" type="submit">Send enquiry ${icon('arrow')}</button><p class="form-msg" id="formMsg" hidden></p></form></div>`;
       CZ.demoForm(document.getElementById('form'), document.getElementById('formMsg'));

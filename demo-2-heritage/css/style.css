@@ -261,3 +261,17 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; line-height: 1.15;
 }
 html.still [data-reveal] { opacity: 1; transform: none; transition: none; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+/* Welcome popup — demo 2 style */
+.welcome { --w-font: var(--sans); --w-head-font: var(--serif); --w-accent: var(--navy); --w-ink: var(--navy); --w-muted: var(--muted); --w-radius: 0px; --w-btn-radius: 0px; --w-backdrop: rgba(19, 41, 75, .7); }
+.welcome-card { border-top: 6px solid var(--red); }
+.welcome h2 { font-size: 40px; font-weight: 600; }
+.welcome p { font-family: var(--serif); font-size: 18px; color: var(--ink); }
+.welcome-enter:hover { background: var(--red); border-color: var(--red); filter: none; }
+.welcome-close { border-radius: 0; }
+.welcome-sign { font-style: italic; font-family: var(--serif); }
+
+/* Official site logo (same as demo 1) */
+.logo .logo-img { height: 58px; width: auto; display: block; }
+@media (max-width: 700px) { .logo .logo-img { height: 42px; } }
+@media (max-width: 380px) { .logo .logo-img { height: 34px; } }

@@ -4,7 +4,6 @@
   const { NAV, icon } = UI;
   const S = D.site;
   const page = document.body.dataset.page;
-  const mark = `<svg viewBox="0 0 46 46" aria-hidden="true"><rect width="46" height="23" fill="#fff"/><rect y="23" width="46" height="23" fill="#d7141a"/><path d="M0 0l23 23L0 46z" fill="#11457e"/><rect x=".5" y=".5" width="45" height="45" rx="11.5" fill="none" stroke="#dde5ef"/></svg>`;
   const promoImg = { about: 'news-1276', services: 'news-2659', trade: 'news-3329', discover: 'news-2389' };
 
   /* ---------- Layout ---------- */
@@ -18,7 +17,7 @@
 
   document.getElementById('site-header').outerHTML = `
   <header class="header"><div class="wrap header-top">
-    <a class="logo" href="index.html"><span class="mark">${mark}</span><span><b>Czech Republic</b><small>Honorary Consulate &middot; Dhaka</small></span></a>
+    <a class="logo" href="index.html"><img class="logo-img" src="${img(D.images.logo)}" alt="Honorary Consulate of the Czech Republic in Dhaka"></a>
     <ul class="mainnav" id="mainnav">${navHTML}</ul>
     <div class="header-cta">
       <span class="phone">${icon('phone')} ${S.tel[0]}</span>
@@ -33,7 +32,7 @@
 
   document.getElementById('site-footer').outerHTML = `
   <footer class="footer"><div class="wrap"><div class="footer-grid">
-    <div><a class="logo" href="index.html"><span class="mark">${mark}</span><span><b>Czech Republic</b><small>Honorary Consulate &middot; Dhaka</small></span></a>
+    <div><a class="logo" href="index.html"><img class="logo-img" src="${img(D.images.logo)}" alt="Honorary Consulate of the Czech Republic in Dhaka"></a>
       <p style="margin-top:20px">An extended information desk of the Embassy of the Czech Republic in New Delhi, serving Bangladesh since 2014.</p>
       <div class="socials"><a href="${S.facebook}" target="_blank" rel="noopener" aria-label="Facebook">${icon('facebook')}</a><a href="${S.twitter}" target="_blank" rel="noopener" aria-label="X / Twitter">${icon('twitter')}</a><a href="${S.linkedin}" target="_blank" rel="noopener" aria-label="LinkedIn">${icon('linkedin')}</a></div></div>
     <div><h4>Quick links</h4><ul><li><a href="about.html">About us</a></li><li><a href="services.html">Consular services</a></li><li><a href="news.html">News & events</a></li><li><a href="post.html?type=article&id=2444">Basic Czech phrases</a></li><li><a href="contact.html">Contact</a></li></ul></div>
@@ -87,10 +86,9 @@
   addEventListener('keydown', (e) => { if (e.key === 'Escape') { sp.classList.remove('open'); nav.querySelectorAll('li.open').forEach((x) => x.classList.remove('open')); } });
 
   /* ---------- Shared bits ---------- */
-  const category = (t) => /delegation|trade|business|investment|economy|fmcg|industry/i.test(t) ? 'Trade' : /defence|army|arms|air chief|secretary/i.test(t) ? 'Defence' : /day|anniversary|celebrat|festival|revolution|dinner|reception|night/i.test(t) ? 'Celebration' : /award|golf|cup|fifa/i.test(t) ? 'Community' : 'Diplomacy';
   const ncard = (n, type = 'news') => `<a class="ncard" href="post.html?type=${type}&id=${n.id}" data-reveal>
     <div class="ph">${n.image ? `<img src="${img(n.image)}" alt="" loading="lazy">` : '<div class="noimg">CZ · BD</div>'}</div>
-    <div class="body"><span class="cat">${type === 'news' ? category(n.title) : 'Resource'}</span><h3>${esc(n.title)}</h3>${n.date ? `<time>${fmtDate(n.date)}</time>` : ''}</div></a>`;
+    <div class="body">${type === 'news' ? '' : '<span class="cat">Resource</span>'}<h3>${esc(n.title)}</h3>${n.date ? `<time>${fmtDate(n.date)}</time>` : ''}</div></a>`;
   const phero = (title, crumbs, sub = '') => `<section class="phero"><div class="wrap"><nav class="crumbs"><a href="index.html">Home</a>${crumbs.map((c) => `<span>/</span>${c}`).join('')}</nav><h1>${esc(title)}</h1>${sub}</div></section>`;
   const aside = () => `<aside>
     <div class="aside-card blue"><h4>Need help?</h4><p>Call ${S.tel[0]} or email <a href="mailto:${S.email[0]}" style="color:#fff">${S.email[0]}</a></p><a class="btn btn--white" href="contact.html">Contact us</a></div>
@@ -98,51 +96,13 @@
     <div class="aside-card"><h4>Explore</h4><ul>${articles.slice(0, 8).map((a) => `<li><a href="post.html?type=article&id=${a.id}">${esc(a.title)}</a></li>`).join('')}</ul></div></aside>`;
   const main = document.getElementById('main');
 
-  /* Key national days (recurring, factual) */
-  const KEY_DATES = [
-    { m: 1, d: 1, t: 'Restoration Day of the Independent Czech State', c: 'cz' },
-    { m: 2, d: 21, t: 'International Mother Language Day', c: 'bd' },
-    { m: 3, d: 26, t: 'Independence Day of Bangladesh', c: 'bd' },
-    { m: 5, d: 8, t: 'Liberation Day', c: 'cz' },
-    { m: 7, d: 5, t: 'Saints Cyril and Methodius Day', c: 'cz' },
-    { m: 9, d: 28, t: 'Czech Statehood Day', c: 'cz' },
-    { m: 10, d: 28, t: 'Independent Czechoslovak State Day (National Day)', c: 'cz' },
-    { m: 11, d: 17, t: 'Struggle for Freedom and Democracy Day', c: 'cz' },
-    { m: 12, d: 16, t: 'Victory Day of Bangladesh', c: 'bd' },
-  ];
-
   const pages = {
     home() {
-      // key dates
-      const now = new Date();
-      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      const up = KEY_DATES.map((k) => {
-        let dt = new Date(now.getFullYear(), k.m - 1, k.d);
-        if (dt < today) dt = new Date(now.getFullYear() + 1, k.m - 1, k.d);
-        return { ...k, dt };
-      }).sort((a, b) => a.dt - b.dt).slice(0, 5);
-      document.getElementById('dates').innerHTML = up.map((k) => {
-        const iso = k.dt.getFullYear() + '-' + String(k.m).padStart(2, '0') + '-' + String(k.d).padStart(2, '0');
-        const p = dateParts(iso);
-        return `<div class="date-row"><div class="d"><b>${p.day}</b><small>${p.mon}</small></div><div><h4>${k.t}</h4><p>${k.dt.toLocaleDateString('en-GB', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</p></div><span class="tag ${k.c}">${k.c === 'cz' ? 'Czech Republic' : 'Bangladesh'}</span></div>`;
-      }).join('');
-      const target = CZ.nextNationalDay();
-      const cd = document.getElementById('cd');
-      const tick = () => {
-        let s = Math.max(0, Math.floor((target - new Date()) / 1000));
-        const v = [Math.floor(s / 86400), Math.floor((s % 86400) / 3600), Math.floor((s % 3600) / 60), s % 60];
-        cd.innerHTML = v.map((x, i) => `<div><b>${String(x).padStart(2, '0')}</b><small>${['Days', 'Hours', 'Mins', 'Secs'][i]}</small></div>`).join('');
-      };
-      tick(); setInterval(tick, 1000);
-      document.getElementById('cdYear').textContent = target.getFullYear();
-
       // help finder
       const PATHS = {
         citizen: [['Register with the consulate', 'services.html#register'], ['Register on DROZD', S.drozd], ['Contact the consulate', 'contact.html'], ['Notices', 'services.html#notices']],
         traveller: [['Visa information', 'services.html#visa'], ['Tourism in the Czech Republic', 'post.html?type=article&id=36'], ['About the Czech Republic', 'post.html?type=article&id=30'], ['Basic Czech phrases', 'post.html?type=article&id=2444']],
         business: [['Investment in the Czech Republic', 'post.html?type=article&id=32'], ['Bilateral trade statistics', 'post.html?type=article&id=1583'], ['Trade & commerce in Bangladesh', 'post.html?type=article&id=35'], ['Bilateral agreement', 'post.html?type=article&id=2432']],
-        student: [['Visa information', 'services.html#visa'], ['About the Czech Republic', 'post.html?type=article&id=30'], ['Basic Czech phrases', 'post.html?type=article&id=2444'], ['Contact the consulate', 'contact.html']],
-        media: [['Latest news & events', 'news.html'], ['About the Honorary Consul', 'about.html#message'], ['Czech–Bangladesh relations', 'post.html?type=article&id=23'], ['Press contact', 'contact.html']],
       };
       const sel = document.getElementById('who');
       const res = document.getElementById('whoResults');
@@ -180,7 +140,7 @@
       const type = param('type') === 'article' ? 'article' : 'news';
       const item = find(type, param('id')) || news[0];
       document.title = item.title + ' | Honorary Consulate of the Czech Republic';
-      main.innerHTML = phero(item.title, [type === 'news' ? '<a href="news.html">News & events</a>' : 'Resources'], item.date ? `<p>${fmtDate(item.date)} &middot; ${category(item.title)}</p>` : '') +
+      main.innerHTML = phero(item.title, [type === 'news' ? '<a href="news.html">News & events</a>' : 'Resources'], item.date ? `<p>${fmtDate(item.date)}</p>` : '') +
         `<div class="wrap inner"><article class="prose">${item.image ? `<figure><img src="${img(item.image)}" alt=""></figure>` : ''}${bodyHTML(item.body)}
         <p style="margin-top:36px"><a class="btn btn--line" style="text-decoration:none" href="${type === 'news' ? 'news.html' : 'index.html'}">${icon('arrowLeft')} Back</a></p></article>${aside()}</div>`;
     },
@@ -219,7 +179,7 @@
           </div></div>
           <form class="cform" id="form"><h3 style="font-size:28px">Send us a message</h3>
             <div class="two"><label>Name<input required></label><label>Email<input type="email" required></label></div>
-            <div class="two"><label>Phone<input></label><label>I am a…<select><option>Czech citizen</option><option>Traveller</option><option>Business</option><option>Student</option><option>Media</option></select></label></div>
+            <label>Subject<input required></label>
             <label>Message<textarea rows="6" required></textarea></label>
             <button class="btn btn--blue" type="submit">Send message ${icon('arrow')}</button><p class="form-msg" id="formMsg" hidden></p></form></div>`;
       CZ.demoForm(document.getElementById('form'), document.getElementById('formMsg'));

@@ -89,7 +89,8 @@ h1, h2, h3, h4 { font-weight: 800; line-height: 1.12; margin: 0 0 .5em; letter-s
 /* Hero */
 .hero { position: relative; min-height: 680px; display: flex; align-items: center; color: #fff; overflow: hidden; }
 .hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(8, 30, 60, .94) 0%, rgba(8, 30, 60, .78) 45%, rgba(8, 30, 60, .45) 100%); }
+.hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(8, 30, 60, .9) 0%, rgba(8, 30, 60, .62) 42%, rgba(8, 30, 60, .18) 100%); }
+@media (max-width: 900px) { .hero::before { background: linear-gradient(180deg, rgba(8, 30, 60, .82), rgba(8, 30, 60, .7)); } }
 .hero::before { z-index: 1; }
 .hero .wrap { z-index: 2; position: relative; display: grid; grid-template-columns: 1.3fr .7fr; gap: 56px; align-items: center; width: 100%; padding-top: 80px; padding-bottom: 80px; }
 .hero h1 { font-size: clamp(44px, 6vw, 78px); margin: 16px 0 20px; }
@@ -373,3 +374,18 @@ html.still [data-reveal] { opacity: 1; transform: none; transition: none; }
 .hero .wrap > * { min-width: 0; }
 /* Header uses a wider container than the page so the full menu fits on desktop */
 .header > .wrap, .searchpanel .wrap { max-width: 1520px; }
+
+/* Welcome popup — demo 3 style */
+.welcome { --w-font: var(--font); --w-head-font: var(--font); --w-accent: var(--blue); --w-ink: var(--ink); --w-muted: var(--muted); --w-radius: 24px; --w-btn-radius: 999px; --w-backdrop: rgba(8, 30, 60, .6); }
+.welcome h2 { font-size: 38px; font-weight: 800; letter-spacing: -.02em; }
+.welcome-media { margin: 12px 12px 12px 0; border-radius: 18px; min-height: calc(100% - 24px); }
+.welcome-enter:hover { background: var(--red); border-color: var(--red); filter: none; }
+.welcome-flag { border-radius: 99px; overflow: hidden; }
+@media (max-width: 760px) { .welcome-media { margin: 10px 10px 0; border-radius: 16px; } }
+
+/* Official site logo (same as demo 1) */
+.logo .logo-img { height: 50px; width: auto; display: block; }
+.footer .logo { display: inline-flex; background: #fff; padding: 12px 16px; border-radius: 14px; }
+.footer .logo .logo-img { height: 46px; }
+@media (max-width: 700px) { .header .logo .logo-img { height: 40px; } }
+@media (max-width: 380px) { .header .logo .logo-img { height: 32px; } }
